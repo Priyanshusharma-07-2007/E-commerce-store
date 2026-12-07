@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Deep Space Backdrop -->
+    <radialGradient id="spaceBg" cx="50%" cy="48%" r="75%">
+      <stop offset="0%" stop-color="#190e0a"/>
+      <stop offset="35%" stop-color="#0c0b10"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </radialGradient>
+
+    <!-- Outer Accretion Glow -->
+    <radialGradient id="outerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff8c42" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#e05a2b" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#b8532f" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#050508" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Accretion Disk Gradient -->
+    <linearGradient id="diskGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ff6b2b" stop-opacity="0.1"/>
+      <stop offset="20%" stop-color="#ff9e44" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#ffd99a" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#ff8a3d" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ff6b2b" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <!-- Lensing Halo -->
+    <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="58%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="72%" stop-color="#ff944d" stop-opacity="0.8"/>
+      <stop offset="82%" stop-color="#ffd28e" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff7a33" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="glowBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#spaceBg)"/>
+
+  <!-- Subtle Starfield -->
+  <g fill="#f7f1e6" opacity="0.55">
+    <circle cx="140" cy="180" r="1.4"/><circle cx="310" cy="95" r="1"/><circle cx="480" cy="240" r="1.6"/>
+    <circle cx="620" cy="130" r="1.1"/><circle cx="1290" cy="140" r="1.5"/><circle cx="1490" cy="220" r="1.2"/>
+    <circle cx="1720" cy="110" r="1.7"/><circle cx="1810" cy="340" r="1.1"/><circle cx="220" cy="520" r="1.3"/>
+    <circle cx="110" cy="840" r="1.5"/><circle cx="390" cy="760" r="1.1"/><circle cx="560" cy="920" r="1.4"/>
+    <circle cx="1390" cy="880" r="1.2"/><circle cx="1640" cy="770" r="1.6"/><circle cx="1820" cy="930" r="1.3"/>
+    <circle cx="780" cy="70" r="1"/><circle cx="1120" cy="960" r="1.2"/><circle cx="1550" cy="480" r="1.1"/>
+  </g>
+
+  <!-- Ambient Cosmic Glow -->
+  <ellipse cx="960" cy="520" rx="680" ry="340" fill="url(#outerGlow)" filter="url(#softBlur)"/>
+
+  <!-- Gravitational Lensing Top/Bottom Arcs -->
+  <circle cx="960" cy="520" r="215" fill="url(#haloGrad)" filter="url(#glowBlur)"/>
+
+  <!-- Back Half of Accretion Disk -->
+  <ellipse cx="960" cy="520" rx="520" ry="96" transform="rotate(-8 960 520)" fill="none" stroke="url(#diskGrad)" stroke-width="28" opacity="0.6" filter="url(#glowBlur)"/>
+  <ellipse cx="960" cy="520" rx="460" ry="82" transform="rotate(-8 960 520)" fill="none" stroke="#ffd28e" stroke-width="6" opacity="0.55"/>
+
+  <!-- Event Horizon (Pure Black Core) -->
+  <circle cx="960" cy="520" r="158" fill="#000000"/>
+  <circle cx="960" cy="520" r="160" fill="none" stroke="#ffb36b" stroke-width="2.5" opacity="0.75"/>
+
+  <!-- Front Foreground Accretion Disk -->
+  <path d="M 445 568 Q 960 660 1475 472" fill="none" stroke="url(#diskGrad)" stroke-width="22" stroke-linecap="round" filter="url(#glowBlur)" opacity="0.9"/>
+  <path d="M 495 560 Q 960 644 1425 480" fill="none" stroke="#ffe1b0" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+</svg>
